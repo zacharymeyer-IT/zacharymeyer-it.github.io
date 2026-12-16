@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write-up | Zachary Meyer</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#2a313c; --text:#e6edf3; --muted:#9aa7b4;
+    --accent:#2dd4bf; --accent2:#38bdf8; --code:#1c2230;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8fa; --panel:#ffffff; --border:#d8dee4; --text:#1f2328; --muted:#59636e; --accent:#0f766e; --accent2:#0369a1; --code:#eef1f4; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  .brand{font-weight:700;letter-spacing:.3px;color:var(--text)}
+  .brand span{color:var(--accent)}
+  .back{font-size:.95rem}
+  main{padding:40px 0 64px}
+  article{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:28px 32px;overflow-wrap:anywhere}
+  @media(max-width:600px){article{padding:20px 16px}}
+  article h1{font-size:2rem;line-height:1.2;margin:0 0 .6em}
+  article h2{font-size:1.45rem;margin:1.8em 0 .6em;padding-bottom:.3em;border-bottom:1px solid var(--border)}
+  article h3{font-size:1.15rem;margin:1.5em 0 .5em}
+  article h4{margin:1.3em 0 .4em}
+  article p,article ul,article ol,article blockquote,article table,article pre{margin:0 0 1em}
+  article ul,article ol{padding-left:1.5em}
+  article li{margin:.25em 0}
+  article blockquote{border-left:4px solid var(--accent);padding:.2em 1em;color:var(--muted);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:0 8px 8px 0}
+  article code{background:var(--code);padding:.15em .4em;border-radius:6px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+  article pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:14px 16px;overflow:auto}
+  article pre code{background:none;padding:0;font-size:.85rem;line-height:1.55}
+  article table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+  article th,article td{border:1px solid var(--border);padding:8px 12px;text-align:left}
+  article th{background:var(--code)}
+  article img{max-width:100%;height:auto}
+  article hr{border:0;border-top:1px solid var(--border);margin:2em 0}
+  .state{color:var(--muted)}
+  footer{padding:28px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">zachary<span>.</span>meyer</a>
+    <a class="back" href="index.html#work">&larr; Back to portfolio</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <article id="doc"><p class="state">Loading write-up&hellip;</p></article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Zachary Meyer &middot; <a href="index.html#work">Back to portfolio</a></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+(function () {
+  var doc = document.getElementById('doc');
+
+  function fail(msg) {
+    doc.innerHTML = '';
+    var p = document.createElement('p');
+    p.className = 'state';
+    p.textContent = msg;
+    doc.appendChild(p);
+  }
+
+  // Only plain filenames ending in .md are allowed; no paths, no external URLs.
+  var name = new URLSearchParams(location.search).get('f') || '';
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*\.md$/.test(name) || name.indexOf('..') !== -1) {
+    fail('No write-up selected. Go back to the portfolio and choose one.');
+    return;
+  }
+
+  fetch('artifacts/' + name, { cache: 'no-cache' })
+    .then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    })
+    .then(function (md) {
+      if (window.marked && window.DOMPurify) {
+        doc.innerHTML = DOMPurify.sanitize(marked.parse(md));
+        doc.querySelectorAll('a[href^="http"]').forEach(function (a) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        });
+      } else {
+        // Markdown libraries did not load: still show the content, unformatted.
+        doc.innerHTML = '';
+        var pre = document.createElement('pre');
+        pre.style.whiteSpace = 'pre-wrap';
+        pre.textContent = md;
+        doc.appendChild(pre);
+      }
+      var h1 = doc.querySelector('h1');
+      document.title = (h1 ? h1.textContent + ' | ' : '') + 'Zachary Meyer';
+    })
+    .catch(function () {
+      fail('This write-up could not be loaded. It may not be published yet.');
+    });
+})();
+</script>
+
+</body>
+</html>
