@@ -47,6 +47,9 @@
   ul.clean li::before{content:"›";position:absolute;left:4px;color:var(--accent);font-weight:700}
   .chips{display:flex;flex-wrap:wrap;gap:10px}
   .chip{background:var(--panel);border:1px solid var(--border);padding:6px 14px;border-radius:8px;font-size:.92rem}
+  .sub{font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .badges img{height:22px;display:block}
   .two{display:grid;gap:32px;grid-template-columns:1fr 1fr}
   @media(max-width:720px){.two{grid-template-columns:1fr} nav a{margin-left:12px}}
   footer{padding:36px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;text-align:center}
@@ -156,6 +159,16 @@
 
     <section id="skills">
       <h2>Skills</h2>
+      <h3 class="sub">Tech &amp; Tools</h3>
+      <div class="badges">
+        <img alt="Cisco" src="https://img.shields.io/badge/Cisco-1BA0D7?style=flat-square&amp;logo=cisco&amp;logoColor=white">
+        <img alt="Palo Alto Networks" src="https://img.shields.io/badge/Palo%20Alto%20Networks-FA582D?style=flat-square&amp;logo=paloaltonetworks&amp;logoColor=white">
+        <img alt="Linux" src="https://img.shields.io/badge/Linux-FCC624?style=flat-square&amp;logo=linux&amp;logoColor=black">
+        <img alt="GLPI Help Desk" src="https://img.shields.io/badge/GLPI-Help%20Desk-2c7a7b?style=flat-square">
+        <img alt="Network Segmentation" src="https://img.shields.io/badge/Network%20Segmentation-333?style=flat-square">
+        <img alt="Firewalls and Switching" src="https://img.shields.io/badge/Firewalls%20%26%20Switching-333?style=flat-square">
+      </div>
+      <h3 class="sub">Core skills</h3>
       <div class="chips">
         <span class="chip">Network design &amp; segmentation</span>
         <span class="chip">Cisco switching</span>
