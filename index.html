@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zachary Meyer | Cybersecurity &amp; Network Administration</title>
+<meta name="description" content="Portfolio of Zachary Meyer, cybersecurity student, network and systems administrator, and founder of ZMM Consulting Services LLC.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --border:#2a313c; --text:#e6edf3; --muted:#9aa7b4;
+    --accent:#2dd4bf; --accent2:#38bdf8;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8fa; --panel:#ffffff; --border:#d8dee4; --text:#1f2328; --muted:#59636e; --accent:#0f766e; --accent2:#0369a1; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.nav{position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:10}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+  .brand{font-weight:700;letter-spacing:.3px}
+  .brand span{color:var(--accent)}
+  nav a{margin-left:18px;color:var(--muted);font-size:.95rem}
+  nav a:hover{color:var(--text);text-decoration:none}
+  .hero{padding:84px 0 56px}
+  .eyebrow{color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9rem}
+  h1{font-size:clamp(2.2rem,6vw,3.5rem);line-height:1.1;margin:.3em 0}
+  .lead{color:var(--muted);max-width:640px;font-size:1.1rem}
+  .btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{padding:10px 20px;border-radius:8px;font-weight:600;border:1px solid var(--border);color:var(--text)}
+  .btn.primary{background:var(--accent);color:#04201c;border-color:var(--accent)}
+  .btn:hover{text-decoration:none;filter:brightness(1.1)}
+  section{padding:56px 0;border-top:1px solid var(--border)}
+  h2{font-size:1.6rem;margin:0 0 24px}
+  h2::before{content:"// ";color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .tag{display:inline-block;margin-top:12px;font-size:.78rem;padding:2px 10px;border-radius:999px;border:1px solid var(--border);color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace}
+  ul.clean{list-style:none;padding:0;margin:0}
+  ul.clean li{padding:8px 0 8px 22px;position:relative}
+  ul.clean li::before{content:"›";position:absolute;left:4px;color:var(--accent);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{background:var(--panel);border:1px solid var(--border);padding:6px 14px;border-radius:8px;font-size:.92rem}
+  .two{display:grid;gap:32px;grid-template-columns:1fr 1fr}
+  @media(max-width:720px){.two{grid-template-columns:1fr} nav a{margin-left:12px}}
+  footer{padding:36px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">zachary<span>.</span>meyer</div>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="hero">
+      <div class="eyebrow">Cybersecurity · Networking · Systems</div>
+      <h1>Zachary Meyer</h1>
+      <p class="lead">Cybersecurity student and student worker at the ACE Command Center, building and securing network infrastructure. Founder of ZMM Consulting Services LLC.</p>
+      <div class="btns">
+        <a class="btn primary" href="#work">View my work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn" href="https://github.com/zacharymeyer-IT">GitHub</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <h2>About</h2>
+      <div class="two">
+        <div>
+          <p>I'm a Cybersecurity student at the <strong>Community College of Allegheny County (CCAC)</strong> and a student worker for the <strong>ACE Command Center</strong>.</p>
+          <p>I also own <strong>ZMM Consulting Services LLC</strong>, a cybersecurity and managed IT services company.</p>
+          <p>I'm passionate about cybersecurity, enterprise networking, technology innovation, leadership, and continuous professional development.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:0">What I do at the ACE Command Center</h3>
+          <ul class="clean">
+            <li>Design, configure, and maintain network infrastructure</li>
+            <li>Configure enterprise-grade firewalls, switches, and wireless access points</li>
+            <li>Deploy and administer Linux servers</li>
+            <li>Implement network segmentation and security controls</li>
+            <li>Contribute to the Rockets Forge air-gapped network environment</li>
+            <li>Write technical documentation and production runbooks</li>
+            <li>Troubleshoot infrastructure and drive technology improvements</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Featured Work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Troubleshooting Methodology</h3>
+          <p>A structured approach to diagnosing and resolving technical issues.</p>
+          <span class="tag">Problem-solving · Root cause analysis</span>
+        </article>
+        <article class="card">
+          <h3>GLPI Help Desk Documentation</h3>
+          <p>Documentation supporting help desk workflows and service tracking.</p>
+          <span class="tag">Ticket management · ITSM</span>
+        </article>
+        <article class="card">
+          <h3>Technology Improvement Proposal</h3>
+          <p>Researched recommendation with a business justification for a technology upgrade.</p>
+          <span class="tag">Technical research · Business justification</span>
+        </article>
+        <article class="card">
+          <h3>Rockets Forge Network Design</h3>
+          <p>Network architecture for an air-gapped environment, built around segmentation.</p>
+          <span class="tag">Network architecture · Segmentation</span>
+        </article>
+        <article class="card">
+          <h3>Network Configuration Guides</h3>
+          <p>Step-by-step guides for configuring enterprise network equipment.</p>
+          <span class="tag">Cisco · Palo Alto administration</span>
+        </article>
+        <article class="card">
+          <h3>Air-Gapped Server Deployment</h3>
+          <p>Deployment and administration of Linux servers in an isolated environment.</p>
+          <span class="tag">Linux · Infrastructure administration</span>
+        </article>
+        <article class="card">
+          <h3>Cybersecurity Incident Analysis</h3>
+          <p>Analysis of a security incident, from indicators through response.</p>
+          <span class="tag">Threat analysis · Incident response</span>
+        </article>
+      </div>
+      <p style="color:var(--muted);margin-top:20px;font-size:.9rem">Sensitive or organization-specific details are sanitized or omitted. Link each card to its write-up or repository as you publish it.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="chips">
+        <span class="chip">Network design &amp; segmentation</span>
+        <span class="chip">Cisco switching</span>
+        <span class="chip">Palo Alto firewalls</span>
+        <span class="chip">Wireless access points</span>
+        <span class="chip">Linux server administration</span>
+        <span class="chip">Air-gapped environments</span>
+        <span class="chip">Incident analysis &amp; response</span>
+        <span class="chip">Root cause analysis</span>
+        <span class="chip">GLPI / ITSM</span>
+        <span class="chip">Technical documentation</span>
+        <span class="chip">Runbooks</span>
+        <span class="chip">Leadership</span>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <h2>Leadership &amp; Business</h2>
+      <div class="grid">
+        <div class="card"><h3>ZMM Consulting Services LLC</h3><p>Owner. Cybersecurity and managed IT services.</p></div>
+        <div class="card"><h3>Business Club</h3><p>Vice President</p></div>
+        <div class="card"><h3>Active Minds</h3><p>Treasurer</p></div>
+        <div class="card"><h3>Student Ambassadors</h3><p>Officer</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>I'm open to internships, entry-level roles, and conversations about cybersecurity and networking.</p>
+      <ul class="clean">
+        <li>Email: <a href="mailto:zmmcsllc23@gmail.com">zmmcsllc23@gmail.com</a></li>
+        <li>LinkedIn: <a href="https://www.linkedin.com/in/zacharymeyerzmmcsllc/">linkedin.com/in/zacharymeyerzmmcsllc</a></li>
+        <li>GitHub: <a href="https://github.com/zacharymeyer-IT">github.com/zacharymeyer-IT</a></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Zachary Meyer</div>
+</footer>
+
+</body>
+</html>
